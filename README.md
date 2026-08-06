@@ -1,5 +1,3 @@
-Learning Git Version Control
-
 # Desktop Pet
 
 A free, open-source desktop pet for Windows — an animated critter that
