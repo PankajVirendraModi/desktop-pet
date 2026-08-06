@@ -111,3 +111,9 @@ tested in isolation — run `pytest tests/` any time.
 pip install pytest
 pytest tests/ -v
 ```
+
+## Git Workflow
+
+This project follows Git feature branch workflow.
+
+Branching helps developers work independently and safely.
