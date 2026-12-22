@@ -117,3 +117,84 @@ pytest tests/ -v
 This project follows Git feature branch workflow.
 
 Branching helps developers work independently and safely.
+
+
+
+
+
+
+%md-sandbox
+
+<!-- LEARN: Unity Catalog Hierarchy -->
+<!-- Template: vertical-layered-stack (adapted to 3 layers) -->
+
+<div style="max-width: 900px; margin: 0 auto; font-family: sans-serif;">
+
+<div style="font-size: 20pt; font-weight: 700; color: #0b2026; margin-bottom: 6px;">How Databricks Organizes Your Data</div>
+<div style="font-size: 14pt; color: #5A6F77; margin-bottom: 24px;">Everything in Databricks lives in a three-level hierarchy within Unity Catalog. Think of it like folders on your computer, except these folders also control who can see and use the data inside them.</div>
+
+<div style="display: flex; align-items: stretch; gap: 16px;">
+
+<!-- Left arrow label -->
+<div style="
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    text-align: center;
+    font-weight: 700;
+    font-size: 14pt;
+    color: #618794;
+    padding: 0 6px;
+    display: flex;
+    justify-content: flex-end;
+">
+&larr; BROAD TO SPECIFIC
+</div>
+
+<!-- Stacked layers -->
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+
+<!-- Catalog -->
+<div style="background: #1C3037; color: white; border-radius: 8px 8px 4px 4px; padding: 22px 24px; text-align: center;">
+  <div style="font-size: 18pt; font-weight: 700;">Catalog</div>
+  <div style="font-size: 14pt; margin-top: 6px; opacity: 0.9;">The top-level container. Groups related schemas together.</div>
+</div>
+
+<!-- Schema -->
+<div style="background: #2574B5; color: white; border-radius: 4px; padding: 18px 24px; text-align: center;">
+  <div style="font-size: 16pt; font-weight: 700;">Schema</div>
+  <div style="font-size: 14pt; margin-top: 6px; opacity: 0.9;">A collection of related tables, views, and volumes. Organizes data by project or domain.</div>
+</div>
+
+<!-- Tables & Volumes -->
+<div style="background: #02A36F; color: white; border-radius: 4px 4px 8px 8px; padding: 18px 24px; text-align: center;">
+  <div style="font-size: 16pt; font-weight: 700;">Tables &amp; Volumes</div>
+  <div style="font-size: 14pt; margin-top: 6px; opacity: 0.9;">Tables hold structured data (rows and columns). Volumes hold raw files (CSVs, JSON, images).</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- Key point callout -->
+<div style="margin-top: 20px; padding: 16px 20px; background: #FFF6F4; border: 3px solid #FF5F46; border-radius: 10px;">
+  <div style="font-size: 14pt; color: #0b2026; line-height: 1.6;">
+    <strong>Your first job as a data engineer:</strong> Find the raw data files in a volume, then turn them into reliable UC tables that everyone on your team can query.
+  </div>
+</div>
+
+</div>
+
+##### EXPAND FOR ADDITIONAL NOTES
+
+<details>
+
+**Catalog → Schema → Tables/Volumes** is the path you'll use every time you work with data in Databricks. This is the three-level namespace that makes Unity Catalog stronger at governance and security.
+
+- **Catalogs** are the broadest container. In most organizations, you'll have separate catalogs for development, staging, and production, or organized by business unit. In this course, you're working in a pre-configured catalog.
+- **Schemas** (also called databases) group related objects together. A schema might hold all the tables for a specific project, team, or data domain. In Databricks, Schemas hold more than just data tables; they also contain volumes, models, and functions.
+- **Tables** store structured, queryable data using an open table format. Once data is in a table, anyone with permission can query it using SQL.
+- **Volumes** store raw files before they become tables. Think of a volume as a managed folder where you land CSV files, JSON exports, or other data files that need to be processed.
+
+This hierarchy is managed by **Unity Catalog**, which also handles permissions. When you create a table inside a schema, Unity Catalog automatically tracks who created it, when, and who has access.
+
+</details>
